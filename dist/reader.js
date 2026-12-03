@@ -1,5 +1,10 @@
 "use strict";
 (() => {
+  if(window.portfolioConfig?.showProjectDocuments!==true){
+    location.replace(new URL("index.html#proyek",location.href));
+    return;
+  }
+  document.body.hidden=false;
   const byId = id => document.getElementById(id);
   const params = new URLSearchParams(location.search);
   const projectId = params.get("project");
