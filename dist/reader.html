@@ -1,40 +1,40 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Baca dokumentasi proyek Hikari Ardhiansya langsung di website.">
-  <title>Baca Dokumen | Hikari Ardhiansya</title>
+  <meta name="description" content="Read Hikari Ardhiansya’s project documentation online.">
+  <title>Document Reader | Hikari Ardhiansya</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="reader.css?v=fit-page-2">
   <script src="site-config.js?v=project-descriptions-only-1" defer></script>
-  <script src="reader.js?v=project-descriptions-only-1" defer></script>
+  <script src="reader.js?v=portfolio-en-1" defer></script>
 </head>
 <body class="reader-body" hidden>
   <header class="reader-header">
-    <a id="reader-back" href="index.html#proyek" class="reader-back">← Kembali ke portofolio</a>
+    <a id="reader-back" href="index.html#proyek" class="reader-back">← Back to portfolio</a>
     <span class="reader-brand">Hikari Ardhiansya</span>
   </header>
   <main class="reader-main">
     <div class="reader-heading">
-      <div><p class="eyebrow" id="reader-project">DOKUMENTASI PROYEK</p><h1 id="reader-title">Memuat dokumen…</h1><p id="reader-meta" class="reader-meta"></p></div>
-      <a id="reader-download" class="button button-dark" hidden download>Unduh PDF <span aria-hidden="true">↓</span></a>
+      <div><p class="eyebrow" id="reader-project">PROJECT DOCUMENTATION</p><h1 id="reader-title">Loading document…</h1><p id="reader-meta" class="reader-meta"></p></div>
+      <a id="reader-download" class="button button-dark" hidden download>Download PDF <span aria-hidden="true">↓</span></a>
     </div>
-    <div class="reader-error" id="reader-error" role="alert" hidden><p id="reader-error-text"></p><button type="button" id="reader-retry">Muat ulang</button></div>
-    <section id="reader-content" aria-label="Pembaca dokumen" hidden>
+    <div class="reader-error" id="reader-error" role="alert" hidden><p id="reader-error-text"></p><button type="button" id="reader-retry">Reload</button></div>
+    <section id="reader-content" aria-label="Document reader" hidden>
       <div class="reader-toolbar" id="reader-toolbar">
-        <label class="reader-document-label">Dokumen<select id="reader-document" aria-label="Pilih dokumen"></select></label>
-        <div class="reader-page-controls"><button type="button" id="reader-prev" aria-label="Halaman sebelumnya">←</button><label><span class="sr-only">Pilih halaman</span><select id="reader-page" aria-label="Pilih halaman"></select></label><span id="reader-page-total"></span><button type="button" id="reader-next" aria-label="Halaman berikutnya">→</button></div>
-        <label class="reader-fit-label">Tampilan<select id="reader-fit" aria-label="Tampilan halaman"><option value="page">Halaman utuh</option><option value="width">Lebar layar</option></select></label>
-        <div class="reader-zoom-controls"><button type="button" id="reader-zoom-out" aria-label="Perkecil halaman">−</button><button type="button" id="reader-zoom-reset" aria-label="Atur ulang zoom">100%</button><button type="button" id="reader-zoom-in" aria-label="Perbesar halaman">+</button></div>
+        <label class="reader-document-label">Document<select id="reader-document" aria-label="Select a document"></select></label>
+        <div class="reader-page-controls"><button type="button" id="reader-prev" aria-label="Previous page">←</button><label><span class="sr-only">Select a page</span><select id="reader-page" aria-label="Select a page"></select></label><span id="reader-page-total"></span><button type="button" id="reader-next" aria-label="Next page">→</button></div>
+        <label class="reader-fit-label">View<select id="reader-fit" aria-label="Page view"><option value="page">Fit page</option><option value="width">Fit width</option></select></label>
+        <div class="reader-zoom-controls"><button type="button" id="reader-zoom-out" aria-label="Zoom out">−</button><button type="button" id="reader-zoom-reset" aria-label="Reset zoom">100%</button><button type="button" id="reader-zoom-in" aria-label="Zoom in">+</button></div>
       </div>
-      <p class="reader-hint" id="reader-hint">Seluruh halaman ditampilkan utuh. Pilih Lebar layar atau tombol + untuk memperbesar.</p>
+      <p class="reader-hint" id="reader-hint">The whole page is visible. Choose Fit width or use the + button to zoom in.</p>
       <p id="reader-status" class="reader-status" aria-live="polite"></p>
-      <div id="reader-stage" class="reader-stage" tabindex="0" role="region" aria-label="Halaman dokumen, dapat digeser" aria-busy="true"><img id="reader-page-image" alt="" decoding="async"></div>
-      <details class="reader-text"><summary>Baca teks halaman ini</summary><div id="reader-page-text"></div></details>
+      <div id="reader-stage" class="reader-stage" tabindex="0" role="region" aria-label="Document page, scrollable" aria-busy="true"><img id="reader-page-image" alt="" decoding="async"></div>
+      <details class="reader-text"><summary>Read the text on this page</summary><div id="reader-page-text" lang="id"></div></details>
     </section>
-    <noscript><p>Aktifkan JavaScript untuk membaca dokumen di halaman ini. <a href="index.html#proyek">Kembali ke daftar proyek.</a></p></noscript>
+    <noscript><p>Enable JavaScript to read documents here. <a href="index.html#proyek">Back to projects.</a></p></noscript>
   </main>
 </body>
 </html>

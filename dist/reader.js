@@ -18,10 +18,13 @@
   const stage = byId("reader-stage");
   const pageImage = byId("reader-page-image");
 
+  const projectNames = {"procurement":"Procurement automation","invoice-approval":"Invoice review and payment approvals","learning-recommendations":"Learning content recommendations","invoice-consolidation":"Invoice document consolidation","delivery-documents":"Delivery note automation","umkm-location":"Small business location prediction","ibm-prediction":"IBM stock price forecasting"};
+  const documentNames = {"proposal":"Proposal","brd":"BRD","prd":"PRD","fsd":"FSD","requirements":"Requirements gathering","presentation":"Presentation","case-study":"Public case study"};
+
   function showError(message) {
     byId("reader-error-text").textContent = message;
     byId("reader-error").hidden = false;
-    byId("reader-status").textContent = "Dokumen belum berhasil ditampilkan.";
+    byId("reader-status").textContent = "The document could not be displayed.";
     stage.setAttribute("aria-busy", "false");
   }
 
@@ -47,8 +50,8 @@
     byId("reader-zoom-out").disabled = zoom <= 0.5;
     byId("reader-zoom-in").disabled = zoom >= 3;
     byId("reader-hint").textContent = fitMode === "page" && zoom <= 1
-      ? "Seluruh halaman ditampilkan utuh. Pilih Lebar layar atau tombol + untuk memperbesar."
-      : "Geser area dokumen untuk membaca bagian lain. Pilih Halaman utuh untuk melihat seluruh halaman.";
+      ? "The whole page is visible. Choose Fit width or use the + button to zoom in."
+      : "Scroll to read other parts of the page. Choose Fit page to see the whole page.";
   }
 
   function scheduleLayout() {
@@ -64,10 +67,10 @@
     byId("reader-page").value = String(currentPage);
     byId("reader-prev").disabled = currentPage === 1;
     byId("reader-next").disabled = currentPage === doc.pages.length;
-    byId("reader-page-text").textContent = page.text || "Halaman ini berisi diagram atau elemen visual. Gunakan tampilan halaman untuk melihatnya.";
+    byId("reader-page-text").textContent = page.text || "This page contains a diagram or other visual. Use the page view to see it.";
     stage.setAttribute("aria-busy", "true");
-    byId("reader-status").textContent = `Memuat halaman ${currentPage} dari ${doc.pages.length}…`;
-    pageImage.alt = `${doc.name}, halaman ${currentPage} dari ${doc.pages.length}, proyek ${project.name}`;
+    byId("reader-status").textContent = `Loading page ${currentPage} of ${doc.pages.length}…`;
+    pageImage.alt = `${doc.name}, page ${currentPage} of ${doc.pages.length}, ${project.name}`;
     pageImage.width = page.width;
     pageImage.height = page.height;
     pageImage.src = page.image;
@@ -83,9 +86,9 @@
   pageImage.addEventListener("load", () => {
     applyZoom();
     stage.setAttribute("aria-busy", "false");
-    byId("reader-status").textContent = `Halaman ${currentPage} dari ${doc.pages.length}`;
+    byId("reader-status").textContent = `Page ${currentPage} of ${doc.pages.length}`;
   });
-  pageImage.addEventListener("error", () => showError("Halaman belum berhasil dimuat. Coba muat ulang atau gunakan tombol Unduh PDF."));
+  pageImage.addEventListener("error", () => showError("This page could not load. Try reloading or choose Download PDF."));
   byId("reader-retry").addEventListener("click", () => location.reload());
   byId("reader-prev").addEventListener("click", () => showPage(currentPage - 1));
   byId("reader-next").addEventListener("click", () => showPage(currentPage + 1));
@@ -140,15 +143,17 @@
       }
       doc = project && Object.hasOwn(project.documents, documentId) ? project.documents[documentId] : null;
       if (!doc || !doc.pages.length) {
-        byId("reader-title").textContent = "Dokumen tidak ditemukan";
-        showError("Pilih dokumen dari halaman portofolio untuk membukanya kembali.");
+        byId("reader-title").textContent = "Document not found";
+        showError("Select a document from the portfolio to open it.");
         byId("reader-retry").hidden = true;
         return;
       }
+      project = { ...project, name: projectNames[project.appProjectId] || project.name };
+      doc = { ...doc, name: documentNames[documentId] || doc.name };
       document.title = `${doc.name} — ${project.name} | Hikari Ardhiansya`;
       byId("reader-title").textContent = doc.name;
       byId("reader-project").textContent = project.name;
-      byId("reader-meta").textContent = `Versi ${project.version} · ${doc.pages.length} halaman · Dokumentasi portofolio`;
+      byId("reader-meta").textContent = `Version ${project.version} · ${doc.pages.length} ${doc.pages.length===1?"page":"pages"} · Portfolio documentation`;
       byId("reader-back").href = `index.html?project=${encodeURIComponent(project.appProjectId)}&tab=documents`;
       const download = byId("reader-download");
       download.href = doc.pdf;
@@ -158,7 +163,7 @@
         if (key === "case-study") continue;
         const option = document.createElement("option");
         option.value = key;
-        option.textContent = item.name;
+        option.textContent = documentNames[key] || item.name;
         byId("reader-document").append(option);
       }
       byId("reader-document").value = documentId;
@@ -174,8 +179,8 @@
       const requestedPage = Number(params.get("page"));
       showPage(Number.isInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1);
     } catch (error) {
-      byId("reader-title").textContent = "Dokumen belum dapat dibuka";
-      showError("Daftar dokumen belum berhasil dimuat. Silakan muat ulang halaman.");
+      byId("reader-title").textContent = "Unable to open document";
+      showError("The document list could not load. Please reload the page.");
     }
   }
   init();
