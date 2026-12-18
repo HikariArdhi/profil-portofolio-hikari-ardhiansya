@@ -50,3 +50,19 @@
 /* Give the longer profile paragraph a comfortable measure on desktop and mobile. */
 .hero .hero-desc{max-width:57ch;font-size:1rem;line-height:1.65;}
 .hero .hero-desc strong{color:var(--ink);}
+
+
+/* Profile and links from experience to individual projects. */
+.hero .hero-desc:has(+ .hero-desc){margin-bottom:14px}
+.profile-strip [data-project-total]{font-weight:inherit}
+.related-projects{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:9px}
+.project-ref{font:600 12px/1.6 var(--sans,Arial,sans-serif);color:var(--ink);padding:5px 0;border:0;background:transparent;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
+.project-ref:hover,.project-ref:focus-visible{text-decoration-color:currentColor}
+.bootcamp-curriculum .project-ref{margin-top:8px}
+@media(max-width:800px){.project-tools{flex-direction:column}.search-box,.search-box input{width:100%}}
+
+.experience-points strong{color:var(--ink)}
+.hero .career-focus>span{white-space:nowrap}
+@media(max-width:480px){
+  .hero .career-focus{flex-direction:column;align-items:flex-start;row-gap:5px}
+}
